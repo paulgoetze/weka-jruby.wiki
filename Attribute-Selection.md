@@ -1,5 +1,3 @@
-## Attribute selection
-
 Selecting attributes (features) from a set of instances is important
 for getting the best result out of a classification or clustering.
 Attribute selection reduces the number of attributes and thereby can speed up
