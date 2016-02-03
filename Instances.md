@@ -1,5 +1,3 @@
-## Instances
-
 * [Loading Instances from a file](#loading-instances-from-a-file)
 * [Saving Instances as files](#saving-instances-as-files)
 * [Creating Instances](#creating-instances)
