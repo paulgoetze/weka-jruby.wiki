@@ -1,5 +1,3 @@
-## Filters
-
 * [Filtering instances](#filtering-instances)
 * [Setting filter options](#setting-filter-options)
 
