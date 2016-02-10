@@ -122,7 +122,7 @@ It is also possible to add missing values. The values `'?'`, `nil`, and `Float::
 
 ```ruby
 instances.add_instance([:sunny, Float::NAN, nil, true, '2015-12-06', :yes, 1.1, :hm, '?'])
-instances.last.values
+instances.instances.last.values
 # => ["sunny", "?", "?", "true", "2015-12-06", "yes", 1.1, "hm", "?"]
 ```
 
