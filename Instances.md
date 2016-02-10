@@ -118,6 +118,26 @@ instances.add_instances(data, weight: 2.0)
 If the `weight` argument is not given, then a default weight of 1.0 is used.
 The weight in `add_instances` is used for all the added instances.
 
+It is also possible to add missing values. The values `'?'`, `nil`, and `Float::NAN` are interpreted as missing value:
+
+```ruby
+instances.add_instance([:sunny, Float::NAN, nil, true, '2015-12-06', :yes, 1.1, :hm, '?'])
+instances.last.values
+# => ["sunny", "?", "?", "true", "2015-12-06", "yes", 1.1, "hm", "?"]
+```
+
+If you want to add an instance with only missing values you can initialize a DenseInstance with an Integer (the number of missing values):
+
+```ruby
+instance = Weka::Core::DenseInstance.new(9)
+instance.values
+# => ["?", "?", "?", "?", "?", "?", "?", "?", "?"]
+
+instances.add_instance(instance)
+instances.instances.last.values
+# => ["?", "?", "?", "?", "?", "?", "?", "?", "?"]
+```
+
 #### Setting a class attribute
 
 You can set an earlier defined attribute as the class attribute of the dataset.
