@@ -17,23 +17,29 @@ Supported formats are *ARFF*, *CSV*, and *JSON*.
 
 #### Loading Instances from a file
 
-Instances can be loaded from ARFF, CSV, and JSON files.
+Instances can be loaded from ARFF, CSV, JSON and C4.5 files.
 
 ```ruby
 instances = Weka::Core::Instances.from_arff('weather.arff')
 instances = Weka::Core::Instances.from_csv('weather.csv')
 instances = Weka::Core::Instances.from_json('weather.json')
+instances = Weka::Core::Instances.from_c45('weather.data')
 ```
+> The *C4.5 loader* loads instances based on a given `*.names` file (holding the attribute values) or a given `*.data` file (holding the attribute values). The respective other file is loaded from the same directory.  
+See http://www.cs.washington.edu/dm/vfml/appendixes/c45.htm for more information about the C4.5 file format.
 
 #### Saving Instances as files
 
-You can save Instances as ARFF, CSV, or JSON file.
+You can save Instances as ARFF, CSV, JSON or C4.5 file(s).
 
 ```ruby
 instances.to_arff('weather.arff')
 instances.to_csv('weather.csv')
 instances.to_json('weather.json')
+instances.to_c45('weather.names')
 ```
+
+> The C4.5 saver stores the given `*.names` file and an additional `*.data` file with the same name in the same directory.
 
 #### Creating Instances
 
