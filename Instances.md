@@ -47,6 +47,7 @@ instances = Weka::Core::Instances.new(relation_name: 'weather').with_attributes 
   numeric :humidity
   nominal :windy, values: [true, false]
   date    :last_storm, 'yyyy-MM-dd'
+  string  :description
   nominal :play, values: [:yes, :no], class_attribute: true
 end
 ```
@@ -90,6 +91,7 @@ the new attribute.
 instances.add_numeric_attribute(:pressure)
 instances.add_nominal_attribute(:grandma_says, values: [:hm, :bad, :terrible])
 instances.add_date_attribute(:last_rain, 'yyyy-MM-dd HH:mm')
+instances.add_string_attribute(:comment)
 ```
 
 #### Adding a data instance
@@ -97,7 +99,7 @@ instances.add_date_attribute(:last_rain, 'yyyy-MM-dd HH:mm')
 You can add a data instance to the Instances by using the `add_instance` method:
 
 ```ruby
-data = [:sunny, 70, 80, true, '2015-12-06', :yes, 1.1, :hm, '2015-12-24 20:00']
+data = [:sunny, 70, 80, true, '2015-12-06', 'some description', :yes, 1.1, :hm, '2015-12-24 20:00', 'some comment']
 instances.add_instance(data)
 
 # with custom weight:
@@ -108,8 +110,8 @@ Multiple instances can be added with the `add_instances` method:
 
 ```ruby
 data = [
-  [:sunny, 70, 80, true, '2015-12-06', :yes, 1.1, :hm, '2015-12-24 20:00'],
-  [:overcast, 80, 85, false, '2015-11-11', :no, 0.9, :bad, '2015-12-25 18:13']
+  [:sunny, 70, 80, true, '2015-12-06', 'some description', :yes, 1.1, :hm, '2015-12-24 20:00', 'some comment'],
+  [:overcast, 80, 85, false, '2015-11-11', 'some description', :no, 0.9, :bad, '2015-12-25 18:13', 'some comment']
 ]
 
 instances.add_instances(data, weight: 2.0)
@@ -121,21 +123,21 @@ The weight in `add_instances` is used for all the added instances.
 It is also possible to add missing values. The values `'?'`, `nil`, and `Float::NAN` are interpreted as missing value:
 
 ```ruby
-instances.add_instance([:sunny, Float::NAN, nil, true, '2015-12-06', :yes, 1.1, :hm, '?'])
+instances.add_instance([:sunny, Float::NAN, nil, 'some description', true, '2015-12-06', :yes, 1.1, :hm, '?', 'some comment'])
 instances.instances.last.values
-# => ["sunny", "?", "?", "true", "2015-12-06", "yes", 1.1, "hm", "?"]
+# => ["sunny", "?", "?", "true", "2015-12-06", "some description", "yes", 1.1, "hm", "?", "some comment"]
 ```
 
 If you want to add an instance with only missing values you can initialize a DenseInstance with an Integer (the number of missing values):
 
 ```ruby
-instance = Weka::Core::DenseInstance.new(9)
+instance = Weka::Core::DenseInstance.new(11)
 instance.values
-# => ["?", "?", "?", "?", "?", "?", "?", "?", "?"]
+# => ["?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?"]
 
 instances.add_instance(instance)
 instances.instances.last.values
-# => ["?", "?", "?", "?", "?", "?", "?", "?", "?"]
+# => ["?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?"]
 ```
 
 #### Setting a class attribute
