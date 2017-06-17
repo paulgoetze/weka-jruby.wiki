@@ -106,7 +106,27 @@ instances.add_instance(data)
 instances.add_instance(data, weight: 2.0)
 ```
 
-Multiple instances can be added with the `add_instances` method:
+You can also pass a *Hash*: 
+
+```ruby
+data = {
+  outlook: :sunny, 
+  temperature: 70, 
+  humidity: 80, 
+  windy: true, 
+  last_storm: '2015-12-06', 
+  description: 'some description', 
+  play: :yes, 
+  pressure: 1.1, 
+  grandma_says: :hm, 
+  last_rain: '2015-12-24 20:00', 
+  comment: 'some comment'
+}
+
+instances.add_instance(data)
+```
+
+**Multiple instances** can be added with the `add_instances` method:
 
 ```ruby
 data = [
@@ -116,6 +136,8 @@ data = [
 
 instances.add_instances(data, weight: 2.0)
 ```
+
+Again, you can also use *Hashes* instead of the value arrays.
 
 If the `weight` argument is not given, then a default weight of 1.0 is used.
 The weight in `add_instances` is used for all the added instances.
