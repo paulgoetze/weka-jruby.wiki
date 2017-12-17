@@ -114,7 +114,7 @@ puts evaluation.summary
 
 #### Clustering new data
 
-Similar to classifiers, clusterers come with a either a `cluster` method or a `distribution_for` method which both take a Weka::Core::DenseInstance or an Array of values as argument.
+Similar to classifiers, clusterers come with a either a `cluster` method or a `distribution_for` method which both take a Weka::Core::DenseInstance, an Array or a Hash of the values as argument.
 
 The `cluster` method returns the index of the predicted cluster:
 
