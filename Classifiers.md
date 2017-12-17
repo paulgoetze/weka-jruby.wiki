@@ -127,7 +127,11 @@ end
 # => ['no', 'yes', 'yes', ...]
 
 # with an Array of values as argument
-classifier.classify [:sunny, 80, 80, :FALSE, '?']
+classifier.classify([:sunny, 80, 80, :FALSE, '?'])
+# => 'yes'
+
+# with a Hash of the values as argument
+classifier.classify({ outlook: :sunny, temperature: 80, humidity: 80, windy: :FALSE, play: '?'})
 # => 'yes'
 ```
 
@@ -142,5 +146,9 @@ classifier.distribution_for(instances.first)
 
 # with an Array of values as argument
 classifier.distribution_for [:sunny, 80, 80, :FALSE, '?']
+# => { "yes" => 0.62, "no" => 0.38 }
+
+# with a Hash of the values as argument
+classifier.distribution_for({ outlook: :sunny, temperature: 80, humidity: 80, windy: :FALSE, play: '?' })
 # => { "yes" => 0.62, "no" => 0.38 }
 ```
