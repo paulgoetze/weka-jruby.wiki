@@ -132,7 +132,11 @@ end
 # => [3, 3, 4, 0, 0, 1, 2, 3, 0, 0, 2, 2, 4, 1]
 
 # with an Array of values as argument
-clusterer.cluster [:sunny, 80, 80, :FALSE]
+clusterer.cluster([:sunny, 80, 80, :FALSE])
+# => 4
+
+# with a Hash of the values as argument
+classifier.cluster({ outlook: :sunny, temperature: 80, humidity: 80, windy: :FALSE })
 # => 4
 ```
 
@@ -144,7 +148,11 @@ clusterer.distribution_for(instances.first)
 # => [0.17229465277140552, 0.1675583309853506, 0.15089102301329346, 0.3274056122786787, 0.18185038095127165]
 
 # with an Array of values as argument
-classifier.distribution_for [:sunny, 80, 80, :FALSE]
+classifier.distribution_for([:sunny, 80, 80, :FALSE])
+# => [0.21517055355632506, 0.16012256401406233, 0.17890840384466453, 0.2202344150907843, 0.2255640634941639]
+
+# with a Hash of the values as argument
+classifier.distribution_for({ outlook: :sunny, temperature: 80, humidity: 80, windy: :FALSE })
 # => [0.21517055355632506, 0.16012256401406233, 0.17890840384466453, 0.2202344150907843, 0.2255640634941639]
 ```
 
