@@ -115,7 +115,7 @@ evaluation = classifier.evaluate(test_instances)
 
 Each classifier implements either a `classify` method or a `distibution_for` method, or both.
 
-The `classify` method takes a Weka::Core::DenseInstance or an Array of values as argument and returns the predicted class value:
+The `classify` method takes a Weka::Core::DenseInstance, an Array or a Hash of values as argument and returns the predicted class value:
 
 ```ruby
 instances = Weka::Core::Instances.from_arff('unclassified_data.arff')
@@ -135,7 +135,7 @@ classifier.classify({ outlook: :sunny, temperature: 80, humidity: 80, windy: :FA
 # => 'yes'
 ```
 
-The `distribution_for` method takes a Weka::Core::DenseInstance or an Array of values as argument as well and returns a hash with the distributions per class value:
+The `distribution_for` method takes a Weka::Core::DenseInstance, an Array or a Hash of values as argument as well and returns a hash with the distributions per class value:
 
 ```ruby
 instances = Weka::Core::Instances.from_arff('unclassified_data.arff')
