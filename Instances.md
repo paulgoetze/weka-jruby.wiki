@@ -2,6 +2,7 @@
 * [Saving Instances as files](#saving-instances-as-files)
 * [Creating Instances](#creating-instances)
 * [Merging Instances](#merging-instances)
+* [Copying Instances](#copying-instances)
 * [Adding additional attributes](#adding-additional-attributes)
 * [Adding a data instance](#adding-a-data-instance)
 * [Setting a class attribute](#setting-a-class-attribute)
@@ -86,6 +87,14 @@ merged_instances = instances.merge(other_instances, yet_another_instances)
 ```
 
 All Instances objects that shall be merged must have the same size of instance sets (`#instances_count`) and must not have the same attributes.
+
+#### Copying instances
+
+Instances can be copied with the `copy` method:
+
+```ruby
+copied_instances = instances.copy
+```
 
 #### Adding additional attributes
 
