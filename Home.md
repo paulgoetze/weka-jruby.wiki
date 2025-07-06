@@ -1,6 +1,6 @@
 Welcome to the wiki for using Weka with JRuby!
 
-The weka gem tries to keep the namespaces as similar as possible to the namespaces given in the [Java Weka library](http://www.cs.waikato.ac.nz/~ml/weka/). Thus, you can also use the [Weka documentation](http://weka.sourceforge.net/doc.dev/) for looking up functionality and classes.
+The weka gem tries to keep the namespaces as similar as possible to the namespaces given in the [Java Weka library](https://ml.cms.waikato.ac.nz/weka/). Thus, you can also use the [Weka documentation](http://weka.sourceforge.net/doc.dev/) for looking up functionality and classes.
 
 Analog to the Weka doc you can find the following namespaces:
 
